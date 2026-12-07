@@ -161,9 +161,9 @@ function makeUserSettings(initial = {}) {
   assert(badDay.record.status === 400, 'a malformed day is a 400');
 }
 
-// --- 5. configuration is per member, with the household default as the fallback --------------
+// --- 5. configuration is per member, with the workspace default as the fallback -------------
 {
-  const HOUSEHOLD_PROMPT = 'the household default prompt';
+  const WORKSPACE_PROMPT = 'the workspace default prompt';
   const OTHER = '44444444-4444-4444-4444-444444444444';
   const MODEL_A = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
   const MODEL_B = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
@@ -183,7 +183,7 @@ function makeUserSettings(initial = {}) {
     },
     settings: {
       async get(key) {
-        if (key === 'email_classifier_default_prompt') return HOUSEHOLD_PROMPT;
+        if (key === 'email_classifier_default_prompt') return WORKSPACE_PROMPT;
         if (key === 'default_decision_model_id') return MODEL_A;
         return undefined;
       },
@@ -196,9 +196,9 @@ function makeUserSettings(initial = {}) {
 
   const initial = createResponse();
   await family.run(createRequest('GET', '/v1/email/classifier/config'), initial, {});
-  assert(initial.record.body.prompt === HOUSEHOLD_PROMPT, 'a member with no row reads the household default prompt');
+  assert(initial.record.body.prompt === WORKSPACE_PROMPT, 'a member with no row reads the workspace default prompt');
   assert(initial.record.body.promptIsCustom === false, 'and is told the prompt is inherited');
-  assert(initial.record.body.modelId === MODEL_A, 'a member with no row reads the household default model');
+  assert(initial.record.body.modelId === MODEL_A, 'a member with no row reads the workspace default model');
   assert(initial.record.body.modelIsCustom === false, 'and is told the model is inherited');
 
   const saved = createResponse();
@@ -207,7 +207,7 @@ function makeUserSettings(initial = {}) {
   assert(saved.record.body.promptIsCustom === true, 'and marks it as an override');
   assert(
     userSettings.snapshot()[`${USER}:email_classifier_prompt`] === 'my own prompt',
-    'the row is written against this member, not the household',
+    'the row is written against this member, not the workspace',
   );
 
   const savedModel = createResponse();
@@ -222,16 +222,16 @@ function makeUserSettings(initial = {}) {
   const otherDeps = emailRoutes(familyDeps, { authn: { resolveUserId: async () => OTHER } });
   const other = createResponse();
   await otherDeps[0].run(createRequest('GET', '/v1/email/classifier/config'), other, {});
-  assert(other.record.body.prompt === HOUSEHOLD_PROMPT, 'another member still sees the household default prompt');
+  assert(other.record.body.prompt === WORKSPACE_PROMPT, 'another member still sees the workspace default prompt');
   assert(other.record.body.promptIsCustom === false, 'so one member’s prompt never becomes another’s');
-  assert(other.record.body.modelId === MODEL_A, 'and another member still sees the household default model');
+  assert(other.record.body.modelId === MODEL_A, 'and another member still sees the workspace default model');
   assert(other.record.body.modelIsCustom === false, 'so one member’s model never becomes another’s');
 
   const reset = createResponse();
   await family.run(createRequest('POST', '/v1/email/classifier/config', { resetPrompt: true, resetModel: true }), reset, {});
-  assert(reset.record.body.prompt === HOUSEHOLD_PROMPT, 'reset returns the member to the household default prompt');
+  assert(reset.record.body.prompt === WORKSPACE_PROMPT, 'reset returns the member to the workspace default prompt');
   assert(reset.record.body.promptIsCustom === false, 'and records that it is inherited again');
-  assert(reset.record.body.modelId === MODEL_A, 'reset returns the member to the household default model');
+  assert(reset.record.body.modelId === MODEL_A, 'reset returns the member to the workspace default model');
   assert(reset.record.body.modelIsCustom === false, 'and records that it is inherited again');
   assert(
     userSettings.snapshot()[`${USER}:email_classifier_prompt`] === undefined,

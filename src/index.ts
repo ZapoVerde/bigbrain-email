@@ -11,7 +11,7 @@
  * id/secret (Settings: google_calendar_client_id / google_calendar_client_secret). Its refresh
  * token is per member in user_credentials (0099), so revoking one person's Gmail touches neither
  * another member's mailbox nor calendar sync. Every handler resolves the caller's own client —
- * there is no household Gmail client any more.
+ * there is no deployment-wide Gmail client any more.
  *
  * Tools are always registered; each handler returns a clear "not connected" error when the
  * refresh token is absent, so the model can tell the user what to do instead of the tool being

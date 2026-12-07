@@ -7,7 +7,7 @@
  * to the deployment default in `orchestrator_settings` and finally to the built-in prompt. The
  * classifier has always run per member (its sync loop iterates connected members and its route
  * passes the caller's id); this module is what makes the *configuration* match that, instead of one
- * household prompt silently classifying every member's inbox.
+ * workspace prompt silently classifying every member's inbox.
  *
  * `email_classifier_default_prompt` is the deployment default, seeded by migration from the prompt a
  * deployment had already configured. A member with no row inherits it; a member who saves their own
@@ -104,7 +104,7 @@ export async function saveEmailClassifierConfig(
     if (!prompt) throw new Error('the classifier prompt cannot be empty');
     if (prompt.length > 20_000) throw new Error('the classifier prompt is too long (max 20,000 characters)');
     // Saving exactly the inherited prompt is a reset, not an override: it keeps following the
-    // household default if that default is later edited, which is what "same as default" means.
+    // workspace default if that default is later edited, which is what "same as default" means.
     if (prompt === (await workspaceDefaultPrompt(deps))) {
       await deps.userIntegrationSettings.delete(userId, PROMPT_KEY);
     } else {
