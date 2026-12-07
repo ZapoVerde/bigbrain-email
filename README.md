@@ -23,10 +23,49 @@ their own classification rows.
 Classification is a forced-schema call through a Decision Model, persisting one of six fixed buckets
 — `important_direct`, `receipts_shipping`, `notifications`, `promotions`, `social`, `cyber_ai` — so
 the stored vocabulary cannot drift. The prompt and model are per member, each falling back to an
-install default and read fresh on every run.
+install default and read fresh on every run — see the next section for what a prompt may and may not
+change.
 
 The deliberate gap: classification produces a *bucket*, not an action. There is no structured
 extraction into tasks, events or purchases, and no send/reply path.
+
+## The prompt, and what it is not allowed to do
+
+Classification is a *forced-schema* call: the model must answer with one of the six bucket names, and
+the definitions of those six live in one place — `CATEGORY_CRITERIA` in `src/classifier/model.ts` —
+sent as the question's `criteria` on every call. The prompt is the `instructions` half, so it says
+**how to choose between two plausible answers**, not what each answer means.
+
+That split is deliberate and checked. The two used to be duplicated, differently worded, so the model
+was handed two descriptions of the same bucket per call and a deployment could edit its way into a
+contradiction without anything noticing. `scripts/verify-email-routes.mjs` now fails if the prompt
+redefines a bucket, names a retired one, or assumes a particular organisation's mail.
+
+What this means in practice: **you customise judgement, not vocabulary.** You can tell the classifier
+that bulk mail from a named sender is never `important_direct`, that one company's invoices are
+`receipts_shipping`, or that urgent-looking marketing is still `promotions`. You cannot add a seventh
+bucket or rename one — the tables' CHECK constraints would reject it, which is the point.
+
+### Returning to the built-in prompt
+
+The built-in lives in the code, so a deployment that has never set `email_classifier_default_prompt`
+gets it automatically and picks up improvements by upgrading. A deployment that *has* set it keeps
+its own text — deliberately, since that value may be years of accumulated corrections:
+
+```sql
+-- Drop the deployment default; every member who has not overridden it inherits the built-in.
+delete from orchestrator_settings where key = 'email_classifier_default_prompt';
+```
+
+Per-member overrides live in `user_integration_settings` and are unaffected. Use the Extensions panel
+rather than SQL to clear one of those: saving the default back, or pressing reset, deletes the override
+row so the member keeps following the default as it changes.
+
+One caution if you are carrying a long hand-maintained prompt: every correction pasted into it is a
+`feedback` event that `email_classification_events` already records, with sender, subject, both
+categories and a note. Nothing reads those back into the prompt today — so a growing "known
+corrections" section is doing by hand what the schema stores. Replacing it with retrieved examples is
+the natural next step, and would be a reason to *shrink* the prompt rather than grow it.
 
 ## Working on it
 
