@@ -15,6 +15,7 @@
  *
  * @api-declaration
  * EMAIL_CATEGORIES, EmailCategory, LegacyEmailCategory, DEFAULT_EMAIL_CLASSIFIER_PROMPT
+ *   (the default *judgement* text — the bucket definitions are CATEGORY_CRITERIA in model.ts)
  * EmailClassifierDeps — the stores a classifier call needs, including an optional Gmail client
  * EmailClassifierConfig / EmailClassifierConfigBody — config read and write shapes
  * EmailClassificationRow / EmailClassificationRunResult — results of a read or a run
@@ -40,16 +41,26 @@ export type EmailCategory = (typeof EMAIL_CATEGORIES)[number];
 /** Historical events may still carry the pre-split category. */
 export type LegacyEmailCategory = EmailCategory | 'updates_junk';
 
+/**
+ * The prompt a deployment starts with, before anyone customises it.
+ *
+ * It deliberately does **not** restate what each bucket means. Those definitions live in
+ * `CATEGORY_CRITERIA` (classifier/model.ts) and are sent as the question's `criteria` on every call;
+ * this text is the `instructions` half, so it is about how to choose between two plausible answers.
+ * Duplicating the definitions here is what previously let the two disagree — and what let a
+ * deployment edit one without the other.
+ *
+ * Keep it generic. An install whose mail has a particular shape (a school, a business, a shared
+ * household) sets `email_classifier_default_prompt` to say so; shipping one organisation's
+ * vocabulary as the universal default makes the package read as somebody's personal configuration.
+ */
 export const DEFAULT_EMAIL_CLASSIFIER_PROMPT = `Classify the email in "state" into exactly one bucket. Use the sender, subject, snippet, and Gmail labels.
 
-Rules:
-- Mail written to the recipient, or operational school mail (pastoral note, academic concern or commendation, medical notice, parent communication, excursion or invitation), is important_direct. A pastoral note or academic concern must never be promotions or notifications.
-- Order confirmations, receipts, invoices, and shipping/delivery/tracking updates are receipts_shipping.
-- Automated account/service/school notifications that are not marketing and are not written by a person (for example "you have notifications pending" or a generic service notice) are notifications.
-- Security alerts, Cloudflare/Google service or security notices, API/usage notices, and developer or AI-service messages (OpenCode, DeepSeek, OpenRouter, Anthropic, and similar) are cyber_ai.
-- Marketing, newsletters, catalogues, retail offers, and real-estate promotions are promotions. This includes home-open invitations and agent marketing.
-- Social network notifications and digests are social.
-- When torn between important_direct and another bucket, choose important_direct if a person may need to act or reply.`;
+How to choose:
+- Decide from who sent it and why, not from how urgent it sounds. Urgency, importance, or a need to act never decide the bucket on their own.
+- Only choose important_direct when a specific person is deliberately communicating with or sharing something with the recipient. Bulk mail that happens to be important is still bulk mail.
+- When torn between important_direct and another bucket, ask whether a person would notice or mind being misfiled out of the inbox. If they would, choose important_direct.`;
+
 
 import type { PluginSecrets } from '@bigbrain/orchestrator/plugin-secrets';
 

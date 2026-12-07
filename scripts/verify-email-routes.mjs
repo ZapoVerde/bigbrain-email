@@ -9,6 +9,7 @@
 
 import { emailRoutes } from '../dist/routes/emailRoutes.js';
 import { info, registerRoutes } from '../dist/index.js';
+import { CATEGORY_CRITERIA, DEFAULT_EMAIL_CLASSIFIER_PROMPT, EMAIL_CATEGORIES } from '../dist/classifier/index.js';
 
 function assert(cond, message) {
   if (!cond) {
@@ -240,6 +241,60 @@ function makeUserSettings(initial = {}) {
   assert(
     userSettings.snapshot()[`${USER}:email_classifier_decision_model_id`] === undefined,
     'and the model override is deleted too',
+  );
+}
+
+// --- 6. one definition of each bucket, and a default prompt that does not restate them --------
+//
+// The bug this prevents: the bucket definitions used to exist twice — as CATEGORY_CRITERIA and
+// again, worded differently, inside DEFAULT_EMAIL_CLASSIFIER_PROMPT. Both went to the model on every
+// call (one as `criteria`, one as `instructions`), so it was asked to reconcile two descriptions of
+// the same bucket; and a deployment could edit its prompt until it contradicted the table outright,
+// silently. Keeping the prompt about *judgement* and the table about *meaning* is the fix, so both
+// halves are asserted here.
+{
+  assert(
+    EMAIL_CATEGORIES.length === 6,
+    `the vocabulary is six buckets (got ${EMAIL_CATEGORIES.length})`,
+  );
+  assert(
+    EMAIL_CATEGORIES.every((category) => typeof CATEGORY_CRITERIA[category] === 'string' && CATEGORY_CRITERIA[category].length > 0),
+    'every bucket in the vocabulary has a criterion, so the question cannot ask about an undefined answer',
+  );
+  assert(
+    Object.keys(CATEGORY_CRITERIA).length === EMAIL_CATEGORIES.length,
+    'and the criteria table defines no bucket the vocabulary does not, so nothing is offered that cannot be stored',
+  );
+
+  // The prompt must not restate a definition. A bucket name appearing in it is fine only as part of
+  // a tie-break instruction; naming one alongside " is " or " means " is the duplication returning.
+  const redefines = EMAIL_CATEGORIES.filter((category) =>
+    new RegExp(`\\b${category}\\b\\s*(is|are|means)\\b`, 'i').test(DEFAULT_EMAIL_CLASSIFIER_PROMPT),
+  );
+  assert(
+    redefines.length === 0,
+    redefines.length === 0
+      ? 'the default prompt does not redefine any bucket — CATEGORY_CRITERIA is the only definition'
+      : `the default prompt redefines ${redefines.join(', ')}, which is the duplication returning`,
+  );
+
+  // The retired vocabulary. `updates_junk` survives only in the event trail's checks so historical
+  // rows stay readable; no current bucket may be named `updates`, because the CHECK constraints on
+  // both tables reject it and a correction suggesting it cannot be stored.
+  assert(
+    !/\bupdates\b(?!_junk)/.test(DEFAULT_EMAIL_CLASSIFIER_PROMPT),
+    'the default prompt names no retired bucket — "updates" was split into notifications and promotions and is not storable',
+  );
+
+  // Genericity. One organisation's world in a universal default is what made this package read as
+  // somebody's personal configuration; a deployment that wants that vocabulary sets its own prompt.
+  const ORGANISATION_SPECIFIC = ['pastoral', 'excursion', 'school', 'classroom', 'church', 'parish'];
+  const leaked = ORGANISATION_SPECIFIC.filter((word) => new RegExp(`\\b${word}`, 'i').test(DEFAULT_EMAIL_CLASSIFIER_PROMPT));
+  assert(
+    leaked.length === 0,
+    leaked.length === 0
+      ? 'the default prompt is generic — no school or organisation vocabulary'
+      : `the default prompt assumes one organisation's mail: ${leaked.join(', ')}`,
   );
 }
 

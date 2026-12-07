@@ -31,18 +31,32 @@ import type { DecisionQuestion } from '@bigbrain/orchestrator/decision-models';
 import type { GmailMessageSummary } from '@bigbrain/orchestrator/gmail';
 import { EMAIL_CATEGORIES, type EmailCategory, type EmailClassificationRow } from './types.js';
 
-const CATEGORY_CRITERIA: Record<EmailCategory, string> = {
+/**
+ * What each bucket means. **This is the only definition of the six buckets in the codebase.**
+ *
+ * It used to be defined twice — here and again, differently, in the built-in prompt this package
+ * ships. `categoryQuestion` passes one as `instructions` and the other as `criteria`, so the model
+ * was being handed two competing descriptions of the same word on every call and left to resolve
+ * them. A deployment could also edit the prompt until it contradicted this table outright, silently,
+ * with nothing to catch it.
+ *
+ * The prompt is therefore now about *how to decide* — the tie-breaks — and this table is about
+ * *what each answer means*. A deployment overriding its default prompt customises judgement; it
+ * cannot redefine a bucket, because the stored CHECK constraints would reject a category outside
+ * `EMAIL_CATEGORIES` regardless.
+ */
+export const CATEGORY_CRITERIA: Record<EmailCategory, string> = {
   important_direct:
-    "A real person or the school needs the recipient's attention: pastoral notes, academic concerns or commendations, medical notices, parent communication, direct replies, or invitations that require action.",
+    'A person is writing to the recipient directly: a reply, a personal note, a request, or an invitation addressed to them. It is a real person on the other end, not a system — routine mail from someone who knows the recipient still belongs here.',
   receipts_shipping:
     'Order confirmations, receipts, invoices, shipping, delivery, and tracking updates.',
   notifications:
-    'Automated account, service, or school notifications that are not marketing and are not written by a person — for example "you have notifications pending" or a generic service notice.',
+    'Automated account or service notifications that are not marketing and are not written by a person — for example "you have notifications pending" or a generic service notice.',
   promotions:
-    'Marketing, newsletters, catalogues, retail offers, real-estate promotions, and other bulk promotional mail.',
+    'Marketing, newsletters, catalogues, retail offers, and other bulk promotional mail.',
   social: 'Social network notifications and digests.',
   cyber_ai:
-    'Security, account, API usage, developer tooling, and AI-service messages — for example security alerts, Cloudflare or Google service/security notices, key/usage/billing notices, and service messages from OpenCode, DeepSeek, OpenRouter, Anthropic, or similar. This is service messaging, not marketing.',
+    'Security, account, API usage, developer tooling, and AI-service messages — for example security alerts, cloud-provider service or security notices, key/usage/billing notices, and service messages from developer or AI tooling. This is service messaging, not marketing.',
 };
 
 export function categoryQuestion(prompt: string): DecisionQuestion {

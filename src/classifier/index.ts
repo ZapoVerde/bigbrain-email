@@ -16,7 +16,7 @@
  * decision.
  *
  * @api-declaration
- * EMAIL_CATEGORIES, DEFAULT_EMAIL_CLASSIFIER_PROMPT
+ * EMAIL_CATEGORIES, DEFAULT_EMAIL_CLASSIFIER_PROMPT, CATEGORY_CRITERIA
  * getEmailClassifierConfig(deps, userId) — the member's effective prompt/model, the inherited default,
  *   and whether either is an override
  * saveEmailClassifierConfig(deps, userId, body) — validates + persists that member's prompt/model, or
@@ -55,6 +55,9 @@ export {
 } from './types.js';
 export { getEmailClassifierConfig, saveEmailClassifierConfig } from './config.js';
 export { runEmailClassification } from './run.js';
+// The bucket definitions, exported so they are reachable as a fact rather than only as a side effect
+// of building the question. `verify-email-routes.mjs` uses this to prove one definition exists.
+export { CATEGORY_CRITERIA } from './model.js';
 export {
   listEmailClassifications,
   listEmailClassificationHistoryInSession,
