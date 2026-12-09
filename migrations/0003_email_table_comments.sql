@@ -8,7 +8,7 @@
 -- so a re-run of 0001 on an existing volume does not touch comments that are already correct.
 --
 -- Apply by hand on an existing volume:
---   docker exec -i bigbrain-postgres psql -U bigbrain_admin -d bigbrain < migrations/0003_email_table_comments.sql
+--   docker exec -i dibbler-postgres psql -U dibbler_admin -d dibbler < migrations/0003_email_table_comments.sql
 -- Or, once the ledger exists:  db/migrate.sh apply
 
 begin;

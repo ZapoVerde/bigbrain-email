@@ -29,12 +29,12 @@
  *     external_io:     []
  */
 
-import type { DecisionModelRow } from '@bigbrain/orchestrator/decision-models';
-import type { GmailClient } from '@bigbrain/orchestrator/gmail';
-import type { PostgresClient } from '@bigbrain/orchestrator/postgres';
-import type { OrchestratorSettingsStore } from '@bigbrain/orchestrator/settings';
-import type { LlmConnectionStore } from '@bigbrain/orchestrator/llm-connection-types';
-import type { UserIntegrationSettingsStore } from '@bigbrain/orchestrator/user-integration-settings';
+import type { DecisionModelRow } from '@dibbler/orchestrator/decision-models';
+import type { GmailClient } from '@dibbler/orchestrator/gmail';
+import type { PostgresClient } from '@dibbler/orchestrator/postgres';
+import type { OrchestratorSettingsStore } from '@dibbler/orchestrator/settings';
+import type { LlmConnectionStore } from '@dibbler/orchestrator/llm-connection-types';
+import type { UserIntegrationSettingsStore } from '@dibbler/orchestrator/user-integration-settings';
 
 export const EMAIL_CATEGORIES = ['important_direct', 'receipts_shipping', 'notifications', 'promotions', 'social', 'cyber_ai'] as const;
 export type EmailCategory = (typeof EMAIL_CATEGORIES)[number];
@@ -62,7 +62,7 @@ How to choose:
 - When torn between important_direct and another bucket, ask whether a person would notice or mind being misfiled out of the inbox. If they would, choose important_direct.`;
 
 
-import type { PluginSecrets } from '@bigbrain/orchestrator/plugin-secrets';
+import type { PluginSecrets } from '@dibbler/orchestrator/plugin-secrets';
 
 export interface EmailClassifierDeps {
   db: PostgresClient;

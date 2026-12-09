@@ -4,7 +4,7 @@
  * @architectural-role Pure Function — the package's public vocabulary for the Gmail write half
  * @description
  * The applier used to live in `orchestrator/src/orchestrator/emailApply/` behind a core façade
- * (`@bigbrain/orchestrator/email-apply`). It moved here with the classifier: a classification that
+ * (`@dibbler/orchestrator/email-apply`). It moved here with the classifier: a classification that
  * is not applied to Gmail is half a feature, and both halves are Email's.
  *
  * Types and model are pure, `apply` owns the Gmail write, and `reconcile` owns move detection and

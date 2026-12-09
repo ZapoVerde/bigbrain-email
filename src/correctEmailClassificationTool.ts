@@ -16,7 +16,7 @@
  *     external_io:     [Postgres]
  */
 
-import type { RegisteredTool } from '@bigbrain/orchestrator/tool-registry';
+import type { RegisteredTool } from '@dibbler/orchestrator/tool-registry';
 import {
   EMAIL_CATEGORIES,
   correctEmailClassificationInSession,

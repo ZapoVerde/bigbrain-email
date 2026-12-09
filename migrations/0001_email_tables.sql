@@ -29,7 +29,7 @@
 -- Both stay at 100 and either order is safe.
 --
 -- Apply by hand on an existing volume:
---   docker exec -i bigbrain-postgres psql -U bigbrain_admin -d bigbrain < migrations/0001_email_tables.sql
+--   docker exec -i dibbler-postgres psql -U dibbler_admin -d dibbler < migrations/0001_email_tables.sql
 -- Or, once the ledger exists:  db/migrate.sh apply
 
 begin;
@@ -69,7 +69,7 @@ drop policy if exists user_scoped on email_classifications;
 create policy user_scoped on email_classifications
   using (user_id = app_current_user_id())
   with check (user_id = app_current_user_id());
-grant select, insert, update, delete on email_classifications to bigbrain_app;
+grant select, insert, update, delete on email_classifications to dibbler_app;
 
 -- The audit trail: every model classification, every human correction, every applied label write,
 -- and every manual move adopted. `from_*` is null on a first classification, which is why both
@@ -107,6 +107,6 @@ drop policy if exists user_scoped on email_classification_events;
 create policy user_scoped on email_classification_events
   using (user_id = app_current_user_id())
   with check (user_id = app_current_user_id());
-grant select, insert, update, delete on email_classification_events to bigbrain_app;
+grant select, insert, update, delete on email_classification_events to dibbler_app;
 
 commit;

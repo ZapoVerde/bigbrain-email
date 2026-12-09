@@ -37,14 +37,14 @@ import {
   type EmailCategory,
   type EmailClassifierDeps,
 } from '../classifier/index.js';
-import type { GmailClient } from '@bigbrain/orchestrator/gmail';
-import type { UserIntegrationResolver } from '@bigbrain/orchestrator/user-integrations';
-import type { OrchestratorSettingsStore } from '@bigbrain/orchestrator/settings';
-import type { PostgresClient } from '@bigbrain/orchestrator/postgres';
-import type { PluginSecrets } from '@bigbrain/orchestrator/plugin-secrets';
-import type { LlmConnectionStore } from '@bigbrain/orchestrator/llm-connection-types';
-import type { UserIntegrationSettingsStore } from '@bigbrain/orchestrator/user-integration-settings';
-import { readJsonBody, sendJson } from '@bigbrain/orchestrator/http-utils';
+import type { GmailClient } from '@dibbler/orchestrator/gmail';
+import type { UserIntegrationResolver } from '@dibbler/orchestrator/user-integrations';
+import type { OrchestratorSettingsStore } from '@dibbler/orchestrator/settings';
+import type { PostgresClient } from '@dibbler/orchestrator/postgres';
+import type { PluginSecrets } from '@dibbler/orchestrator/plugin-secrets';
+import type { LlmConnectionStore } from '@dibbler/orchestrator/llm-connection-types';
+import type { UserIntegrationSettingsStore } from '@dibbler/orchestrator/user-integration-settings';
+import { readJsonBody, sendJson } from '@dibbler/orchestrator/http-utils';
 
 /** The dependency contract for this family. Package-local, like every package's route deps: the
  *  classifier needs these stores plus the caller's own Gmail client, and nothing else. */

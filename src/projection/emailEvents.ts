@@ -48,16 +48,16 @@
  *     external_io:     [Postgres]
  */
 
-import type { DbSession } from '@bigbrain/orchestrator/postgres';
-import type { ProjectionSource } from '@bigbrain/orchestrator/projection-sources';
-import { canonicalPersonName, isAutomatedSender, parseSender } from '@bigbrain/orchestrator/entity-identity';
+import type { DbSession } from '@dibbler/orchestrator/postgres';
+import type { ProjectionSource } from '@dibbler/orchestrator/projection-sources';
+import { canonicalPersonName, isAutomatedSender, parseSender } from '@dibbler/orchestrator/entity-identity';
 import {
   boundPayloadText,
   resolveByAlias,
   upsertEvent,
   ZERO_COUNTS,
   type ProjectionCounts,
-} from '@bigbrain/orchestrator/event-projection-store';
+} from '@dibbler/orchestrator/event-projection-store';
 
 /** The categories whose sender earns a canonical entity. See the file header for why promotions,
  *  social and the legacy junk bucket are absent. */

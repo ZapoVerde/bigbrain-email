@@ -16,9 +16,9 @@
  *     external_io:     [Gmail API, Postgres]
  */
 
-import type { RegisteredTool } from '@bigbrain/orchestrator/tool-registry';
-import type { PostgresClient } from '@bigbrain/orchestrator/postgres';
-import type { GmailClient } from '@bigbrain/orchestrator/gmail';
+import type { RegisteredTool } from '@dibbler/orchestrator/tool-registry';
+import type { PostgresClient } from '@dibbler/orchestrator/postgres';
+import type { GmailClient } from '@dibbler/orchestrator/gmail';
 import { reconcileManualMoves } from './apply/index.js';
 
 export function createReconcileEmailMovesTool(

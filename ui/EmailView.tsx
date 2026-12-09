@@ -31,7 +31,7 @@ import type {
   EmailClassifierConfig,
   EmailClassifierRunResult,
 } from './api-types';
-import { Page } from '@bigbrain/frontend/ui';
+import { Page } from '@dibbler/frontend/ui';
 import { CATEGORY_ORDER, errorMessage, isPriority } from './emailFormat';
 import type { CategoryFilter } from './emailFormat';
 import ClassifierConfigForm from './ClassifierConfigForm';

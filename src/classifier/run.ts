@@ -22,9 +22,9 @@
  *     external_io:     [Gmail API, OpenRouter Decisions API, Postgres]
  */
 
-import { createDecisionModelProvider } from '@bigbrain/orchestrator/decision-models';
-import { runWithCallContext } from '@bigbrain/orchestrator/llm-call-context';
-import { log } from '@bigbrain/orchestrator/logger';
+import { createDecisionModelProvider } from '@dibbler/orchestrator/decision-models';
+import { runWithCallContext } from '@dibbler/orchestrator/llm-call-context';
+import { log } from '@dibbler/orchestrator/logger';
 import { resolveModel, resolvePrompt } from './config.js';
 import {
   categoryQuestion,

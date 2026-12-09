@@ -34,7 +34,7 @@
  *     external_io:     [Postgres]
  */
 
-import { createDecisionModelStore, type DecisionModelRow } from '@bigbrain/orchestrator/decision-models';
+import { createDecisionModelStore, type DecisionModelRow } from '@dibbler/orchestrator/decision-models';
 import {
   DEFAULT_EMAIL_CLASSIFIER_PROMPT,
   type EmailClassifierConfig,

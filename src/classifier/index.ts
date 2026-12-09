@@ -4,7 +4,7 @@
  * @architectural-role Pure Function — the package's public vocabulary for its classifier
  * @description
  * The classifier used to live in `orchestrator/src/orchestrator/emailClassifier/` behind a core
- * façade (`@bigbrain/orchestrator/email-classifier`). It moved here when Email became a real
+ * façade (`@dibbler/orchestrator/email-classifier`). It moved here when Email became a real
  * add-on: the tools, the classifier, the applier and the HTTP routes are one capability, so they
  * share one checkbox.
  *

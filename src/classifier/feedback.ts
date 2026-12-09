@@ -23,7 +23,7 @@
  *     external_io:     [Postgres]
  */
 
-import type { DbSession, PostgresClient } from '@bigbrain/orchestrator/postgres';
+import type { DbSession, PostgresClient } from '@dibbler/orchestrator/postgres';
 import { toClassificationRow, type ClassificationDbRow } from './model.js';
 import type { EmailFeedbackInput, EmailFeedbackResult } from './types.js';
 

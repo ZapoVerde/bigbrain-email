@@ -27,8 +27,8 @@
  *     external_io:     []
  */
 
-import type { DecisionQuestion } from '@bigbrain/orchestrator/decision-models';
-import type { GmailMessageSummary } from '@bigbrain/orchestrator/gmail';
+import type { DecisionQuestion } from '@dibbler/orchestrator/decision-models';
+import type { GmailMessageSummary } from '@dibbler/orchestrator/gmail';
 import { EMAIL_CATEGORIES, type EmailCategory, type EmailClassificationRow } from './types.js';
 
 /**

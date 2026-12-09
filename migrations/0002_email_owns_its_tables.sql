@@ -26,7 +26,7 @@
 -- `reconcileRegistryOwners` corrects at boot if another package claimed the name first.
 --
 -- Apply by hand on an existing volume:
---   docker exec -i bigbrain-postgres psql -U bigbrain_admin -d bigbrain < migrations/0002_email_owns_its_tables.sql
+--   docker exec -i dibbler-postgres psql -U dibbler_admin -d dibbler < migrations/0002_email_owns_its_tables.sql
 -- Or, once the ledger exists:  db/migrate.sh apply
 
 begin;

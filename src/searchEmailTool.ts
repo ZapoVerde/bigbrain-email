@@ -16,8 +16,8 @@
  *     external_io:     [the Gmail API via client]
  */
 
-import type { RegisteredTool } from '@bigbrain/orchestrator/tool-registry';
-import type { GmailClient } from '@bigbrain/orchestrator/gmail';
+import type { RegisteredTool } from '@dibbler/orchestrator/tool-registry';
+import type { GmailClient } from '@dibbler/orchestrator/gmail';
 
 const NOT_CONNECTED = 'Gmail is not connected. Open Settings, connect Gmail under the Google section, then try again.';
 

@@ -27,7 +27,7 @@
  *     external_io:     []
  */
 
-import type { DecisionModelProviderKind } from '@bigbrain/frontend/api/types';
+import type { DecisionModelProviderKind } from '@dibbler/frontend/api/types';
 
 // orchestrator/src/orchestrator/emailClassifier.ts — Email workspace page.
 export type EmailCategory = 'important_direct' | 'receipts_shipping' | 'notifications' | 'promotions' | 'social' | 'cyber_ai';

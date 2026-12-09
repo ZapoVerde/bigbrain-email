@@ -24,7 +24,7 @@
  *     external_io:     [Gmail API, Postgres]
  */
 
-import { log } from '@bigbrain/orchestrator/logger';
+import { log } from '@dibbler/orchestrator/logger';
 import { applyEmailClassification, type ClassificationRow } from './apply.js';
 import { bucketFromGmailLabels, categoryForBucket, gmailBucketFor } from './model.js';
 import {

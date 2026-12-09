@@ -17,7 +17,7 @@
  *     external_io:     [bigBrain orchestrator /v1 HTTP API via browser fetch]
  */
 
-import { jsonRequest } from '@bigbrain/frontend/api/clientHttp';
+import { jsonRequest } from '@dibbler/frontend/api/clientHttp';
 import type { EmailCategory, EmailClassification, EmailClassifierConfig, EmailClassifierRunResult } from './api-types';
 
 // Email workspace: read-only Gmail classification through the stored Decision Model.

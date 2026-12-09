@@ -19,7 +19,7 @@
  */
 
 import type { EmailCategory, EmailClassification } from './api-types';
-import { Chip } from '@bigbrain/frontend/ui';
+import { Chip } from '@dibbler/frontend/ui';
 import { CATEGORY_LABEL, CATEGORY_ORDER, confidenceLabel, formatDate, isPriority } from './emailFormat';
 import type { CategoryFilter } from './emailFormat';
 

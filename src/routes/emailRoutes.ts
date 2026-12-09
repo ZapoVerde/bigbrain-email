@@ -24,9 +24,9 @@
  */
 
 import type { IncomingMessage } from 'node:http';
-import type { PluginAuthn } from '@bigbrain/orchestrator/plugin-loader';
-import { route, type Route } from '@bigbrain/orchestrator/route';
-import { sendJson } from '@bigbrain/orchestrator/http-utils';
+import type { PluginAuthn } from '@dibbler/orchestrator/plugin-loader';
+import { route, type Route } from '@dibbler/orchestrator/route';
+import { sendJson } from '@dibbler/orchestrator/http-utils';
 import {
   handleEmailClassifierConfigGet,
   handleEmailClassifierConfigSet,

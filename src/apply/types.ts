@@ -23,8 +23,8 @@
  *     external_io:     []
  */
 
-import type { GmailClient } from '@bigbrain/orchestrator/gmail';
-import type { PostgresClient } from '@bigbrain/orchestrator/postgres';
+import type { GmailClient } from '@dibbler/orchestrator/gmail';
+import type { PostgresClient } from '@dibbler/orchestrator/postgres';
 import type { EmailCategory } from '../classifier/types.js';
 
 export const ORDERS_AND_SHIPPING_LABEL = 'Orders and shipping';

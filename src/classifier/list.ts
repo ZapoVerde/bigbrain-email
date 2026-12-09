@@ -24,7 +24,7 @@
  *     external_io:     [Postgres]
  */
 
-import type { DbSession, PostgresClient } from '@bigbrain/orchestrator/postgres';
+import type { DbSession, PostgresClient } from '@dibbler/orchestrator/postgres';
 import type {
   EmailCategory,
   EmailClassificationHistoryRow,

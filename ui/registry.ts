@@ -18,7 +18,7 @@
  *     external_io:     []
  */
 
-import type { PluginUiModule } from '@bigbrain/frontend/lib/pluginUiTypes';
+import type { PluginUiModule } from '@dibbler/frontend/lib/pluginUiTypes';
 import EmailView from './EmailView';
 import EmailExtensionPanel from './ExtensionPanel';
 

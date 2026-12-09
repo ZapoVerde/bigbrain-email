@@ -22,7 +22,7 @@
  *     external_io:     []
  */
 
-import { ApiError } from '@bigbrain/frontend/api/client';
+import { ApiError } from '@dibbler/frontend/api/client';
 import type { EmailCategory, EmailClassification } from './api-types';
 
 export type CategoryFilter = EmailCategory | 'all' | 'priority';

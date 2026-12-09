@@ -30,15 +30,15 @@
  *     external_io:     [Postgres, via deps.credentials/deps.settings, before tool construction]
  */
 
-import type { PluginDeps } from '@bigbrain/orchestrator/plugin-loader';
-import type { RegisteredTool } from '@bigbrain/orchestrator/tool-registry';
-import { log } from '@bigbrain/orchestrator/logger';
+import type { PluginDeps } from '@dibbler/orchestrator/plugin-loader';
+import type { RegisteredTool } from '@dibbler/orchestrator/tool-registry';
+import { log } from '@dibbler/orchestrator/logger';
 import { runEmailClassification } from './classifier/index.js';
 import { applyPendingRecentEmailClassifications, reconcileManualMoves } from './apply/index.js';
-import type { Route } from '@bigbrain/orchestrator/route';
+import type { Route } from '@dibbler/orchestrator/route';
 import { emailRoutes } from './routes/emailRoutes.js';
 import { emailClassifiedEventsSource } from './projection/emailEvents.js';
-import type { ProjectionSource } from '@bigbrain/orchestrator/projection-sources';
+import type { ProjectionSource } from '@dibbler/orchestrator/projection-sources';
 import { createSearchEmailTool } from './searchEmailTool.js';
 import { createGetEmailTool } from './getEmailTool.js';
 import { createCorrectEmailClassificationTool } from './correctEmailClassificationTool.js';
