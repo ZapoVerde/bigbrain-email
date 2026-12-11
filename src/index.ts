@@ -1,11 +1,12 @@
 /**
  * @file src/index.ts
- * @stamp 2026-11-13
+ * @stamp 2026-12-11
  * @architectural-role IO Wrapper — plugin package entry point (read-only Gmail)
  * @description
- * The live Email Gateway (docs/spec.md §6.3): read-only Gmail search/read plus local LLM
- * classification, five-minute triage, label application, correction feedback/history, and
- * manual-move reconciliation. It never sends, deletes, or touches Spam/Trash.
+ * The live Email Gateway (docs/spec.md §6.3): read-only Gmail search/read, one attachment download
+ * per call through the host's shared file extractor, plus local LLM classification, five-minute
+ * triage, label application, correction feedback/history, and manual-move reconciliation. It never
+ * sends, deletes, or touches Spam/Trash.
  *
  * The Gmail grant is separate from Google Calendar even though both use the same Web OAuth client
  * id/secret (Settings: google_calendar_client_id / google_calendar_client_secret). Its refresh
@@ -19,7 +20,7 @@
  *
  * @api-declaration
  * info — plugin identity
- * registerTools(deps) — returns [search_email, get_email]
+ * registerTools(deps) — returns [search_email, get_email, get_email_attachment]
  * startBackgroundJobs(deps) — the five-minute triage loop; returns a stop function so disabling
  *   the add-on stops it without restarting the process
  *
@@ -41,6 +42,7 @@ import { emailClassifiedEventsSource } from './projection/emailEvents.js';
 import type { ProjectionSource } from '@dibbler/orchestrator/projection-sources';
 import { createSearchEmailTool } from './searchEmailTool.js';
 import { createGetEmailTool } from './getEmailTool.js';
+import { createGetEmailAttachmentTool } from './getEmailAttachmentTool.js';
 import { createCorrectEmailClassificationTool } from './correctEmailClassificationTool.js';
 import { createGetEmailClassificationHistoryTool } from './getEmailClassificationHistoryTool.js';
 import { createApplyEmailClassificationTool } from './applyEmailClassificationTool.js';
@@ -49,7 +51,7 @@ import { createReconcileEmailMovesTool } from './reconcileEmailMovesTool.js';
 export const info = {
   id: 'email',
   name: 'Email',
-  description: 'Gmail search/read plus local classification feedback and history (no sending).',
+  description: 'Gmail search/read, attachment reading, plus local classification feedback and history (no sending).',
   config: [
     {
       key: 'email_classifier_default_prompt',
@@ -142,6 +144,7 @@ export async function registerTools(deps: PluginDeps): Promise<RegisteredTool[]>
   return [
     createSearchEmailTool(gmailForUser),
     createGetEmailTool(gmailForUser),
+    createGetEmailAttachmentTool(gmailForUser),
     createCorrectEmailClassificationTool(),
     createGetEmailClassificationHistoryTool(),
     createApplyEmailClassificationTool(deps.db, gmailForUser),

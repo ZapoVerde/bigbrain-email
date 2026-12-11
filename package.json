@@ -2,14 +2,14 @@
   "name": "@bigbrain/plugin-email",
   "private": true,
   "version": "0.1.0",
-  "description": "The Email tab for bigBrain: read-only Gmail search/read, local classification, label application, and manual-move reconciliation",
+  "description": "The Email tab for bigBrain: read-only Gmail search/read, attachment reading, local classification, label application, and manual-move reconciliation",
   "license": "AGPL-3.0-only",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
     "check": "tsc --noEmit",
-    "verify": "npm run build && node scripts/verify-email-routes.mjs"
+    "verify": "npm run build && node scripts/verify-email-routes.mjs && node scripts/verify-email-attachment.mjs"
   },
   "dependencies": {
     "react": "^19.2.0"

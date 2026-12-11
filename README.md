@@ -1,7 +1,7 @@
 # bigbrain-email
 
-The Email package for bigBrain: read-only Gmail search and read, local model classification into six
-buckets, label application, and reconciliation of moves a person made by hand.
+The Email package for bigBrain: read-only Gmail search and read, attachment reading, local model
+classification into six buckets, label application, and reconciliation of moves a person made by hand.
 
 It was extracted from the bigBrain repository and now lives on its own. bigBrain loads it as a
 **drop-in package** — a linked checkout whose directory name matches the manifest id — so the host
@@ -9,7 +9,7 @@ repo no longer contains the code, a lockfile entry, *or the tables*. The host st
 package's `ui/` into its own bundle at build time.
 
 It owns both `email_classification*` tables, their RLS policies and their `table_ownership` rows, the
-four `/v1/email/classifier` routes, the six chat tools, the five-minute sync loop, the email-spine
+four `/v1/email/classifier` routes, the seven chat tools, the five-minute sync loop, the email-spine
 projection source, and the Email tab with its Extensions panel. An install that does not link this
 checkout has none of that and no mail tables at all.
 
@@ -19,6 +19,11 @@ Read and label only. It **never sends, deletes, or touches Spam/Trash**. Every h
 calling member's own Gmail client from their own encrypted refresh token, so one member's mailbox is
 not reachable from another's session; the five-minute loop iterates connected members and gives each
 their own classification rows.
+
+One attachment can also be read on demand: `get_email_attachment` downloads a specific attachment and
+runs it through the host's shared file pipeline — PDF text layer, OCR for a scan, docx/odt/rtf/doc,
+or plain text — returning Markdown. Saving that Markdown to the Documents tab is opt-in, and the
+original file stays in Gmail.
 
 Classification is a forced-schema call through a Decision Model, persisting one of six fixed buckets
 — `important_direct`, `receipts_shipping`, `notifications`, `promotions`, `social`, `cyber_ai` — so

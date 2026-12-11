@@ -1,11 +1,12 @@
 /**
  * @file src/getEmailTool.ts
- * @stamp 2026-10-28
+ * @stamp 2026-12-11
  * @architectural-role IO Wrapper — the get_email RegisteredTool
  * @description
  * Reads one message by id returned from search_email. Returns headers, a text body (HTML is
  * converted to Markdown, and the body is truncated by the Gmail client), and attachment metadata
- * — never attachment contents. Read-only.
+ * including the attachment id — never attachment contents. Read-only; get_email_attachment does
+ * the download and conversion.
  *
  * @api-declaration
  * createGetEmailTool(client | undefined) — returns the get_email RegisteredTool
@@ -39,7 +40,7 @@ export function createGetEmailTool(gmailForUser: GmailForUser): RegisteredTool {
     definition: {
       name: 'get_email',
       description:
-        'Read one Gmail message by its id (from search_email). Returns sender, recipients, subject, date, body text, and attachment names. Read-only; does not download attachments or change the message.',
+        'Read one Gmail message by its id (from search_email). Returns sender, recipients, subject, date, body text, and attachment names plus their attachment ids. Read-only; does not download attachment contents — use get_email_attachment for that. Does not change the message.',
       parameters: {
         type: 'object',
         properties: {
